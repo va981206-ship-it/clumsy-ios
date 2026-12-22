@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clumsy iOS</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #171717;
+  color: #eee;
+  font-family: Arial, sans-serif;
+  padding: 22px;
+}
+h1 { font-size: 27px; }
+.panel {
+  background: #242424;
+  border: 1px solid #393939;
+  border-radius: 9px;
+  padding: 17px;
+  margin-top: 16px;
+}
+.label { color: #aaa; font-size: 13px; }
+.value { font-size: 23px; margin: 12px 0; }
+button {
+  width: 100%;
+  padding: 15px;
+  background: #555;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 16px;
+}
+.status { color: #ff6868; }
+</style>
+</head>
+<body>
+<h1>CLUMSY <span style="color:#888">iOS</span></h1>
+<div class="panel">
+  <div class="label">NETWORK STATUS</div>
+  <div class="value" id="status">MONITORING</div>
+  <div class="label">LATENCY</div>
+  <div class="value" id="ping">-- ms</div>
+  <div class="label">CONNECTION</div>
+  <div class="value" id="connection">Checking...</div>
+  <button onclick="checkNetwork()">CHECK CONNECTION</button>
+</div>
+<script>
+async function checkNetwork() {
+  const start = performance.now();
+  try {
+    await fetch("https://www.google.com/generate_204", {
+      mode: "no-cors",
+      cache: "no-store"
+    });
+    document.getElementById("ping").textContent =
+      Math.round(performance.now() - start) + " ms";
+    document.getElementById("connection").textContent = "ONLINE";
+  } catch {
+    document.getElementById("connection").textContent = "OFFLINE";
+  }
+}
+checkNetwork();
+</script>
+</body>
+</html>
